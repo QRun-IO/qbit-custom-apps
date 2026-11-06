@@ -30,7 +30,7 @@
       <maven.compiler.showWarnings>true</maven.compiler.showWarnings>
       <!-- jacoco sets argLine; the empty default keeps the UTC surefire argLine below valid when jacoco is not active -->
       <argLine></argLine>
-      <!-- qbit-user-role-permissions built for the QQQ 4.1 family: 0.33.0-RC.1, read back from the canonical registry and on Maven Central (flattened POM, QQQ 4.1.0-RC.21). -->
+      <!-- qbit-user-role-permissions built for the QQQ 4.1 family: 0.33.0-RC.1, latest in the QRun-IO Gitea Maven registry. -->
       <urp.version>0.33.0-RC.1</urp.version>
    </properties>
 
@@ -102,8 +102,8 @@
             <groupId>com.kingsrook.qqq</groupId>
             <artifactId>qqq-bom-pom</artifactId>
             <!-- The LOCAL_WIDGET backend, per-session metadata customizer and restricted-permission code need the QQQ 4.1 family: the published core
-                 (Central JAR/POM), the one BOM version shared by the four app-QBit patches. -->
-            <version>4.1.0-RC.21</version>
+                 (QRun-IO Gitea Maven registry), the one BOM version shared by the four app-QBit patches. -->
+            <version>4.1.0-RC.22</version>
             <type>pom</type>
             <scope>import</scope>
          </dependency>
