@@ -52,7 +52,7 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.UniqueKey;
    childTables = {
       @ChildTable(
          childTableEntityClass = CustomApp.class,
-         joinFieldName = "custom_app_backend_config_id",
+         joinFieldName = "customAppBackendConfigId",
          childJoin = @ChildJoin(enabled = true),
          childRecordListWidget = @ChildRecordListWidget(label = "Apps", enabled = true, maxRows = 250))
    }
