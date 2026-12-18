@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2022-2023 ColdTrack
+ * SPDX-License-Identifier: LicenseRef-ColdTrack-All-Rights-Reserved
+ */
+
+/*
  * Copyright © 2022-2023. ColdTrack <contact@coldtrack.com>.  All Rights Reserved.
  */
 
