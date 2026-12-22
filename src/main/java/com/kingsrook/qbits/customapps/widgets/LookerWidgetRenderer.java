@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2022-2023 ColdTrack
+ * SPDX-License-Identifier: LicenseRef-ColdTrack-All-Rights-Reserved
+ */
+
+/*
  * Copyright © 2022-2023. ColdTrack <contact@coldtrack.com>.  All Rights Reserved.
  */
 
@@ -8,6 +13,7 @@ package com.kingsrook.qbits.customapps.widgets;
 import java.util.Map;
 import com.kingsrook.qqq.backend.core.actions.dashboard.widgets.AbstractWidgetRenderer;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
+import com.kingsrook.qqq.backend.core.exceptions.QUserFacingException;
 import com.kingsrook.qqq.backend.core.model.actions.widgets.RenderWidgetInput;
 import com.kingsrook.qqq.backend.core.model.actions.widgets.RenderWidgetOutput;
 import com.kingsrook.qqq.backend.core.model.dashboard.widgets.QWidgetData;
@@ -28,8 +34,17 @@ public class LookerWidgetRenderer extends AbstractWidgetRenderer
       try
       {
          Map<String, String> queryParams = input.getQueryParams();
-         Integer             dashboardId = Integer.parseInt(queryParams.get("dashboardId"));
+         if(!queryParams.containsKey("dashboardId") || queryParams.get("dashboardId") == null)
+         {
+            throw (new QUserFacingException("LookerWidgetRenderer requires a dashboardId to be provided."));
+         }
+
+         int dashboardId = Integer.parseInt(queryParams.get("dashboardId"));
          return (new RenderWidgetOutput(new LookerWidgetData().withDashboardId(dashboardId)));
+      }
+      catch(QException qe)
+      {
+         throw (qe);
       }
       catch(Exception e)
       {

@@ -1,8 +1,10 @@
 # qbit-custom-apps
 
-[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
+**Build** 0.3.0 uses Java 21 and QQQ 4.3.1 through `qbit-build-parent` 3.0.0.
 
-> **Status:** ⚠️ **Experimental / scaffold.** This qbit declares dependencies against `0.9999.0` sentinel versions of `qqq-backend-core` and `qqq-frontend-material-dashboard`, which means it does **not** consume a released framework version. Treat as exploratory until a maintainer confirms its intended state.
+**Distribution hold** Review the source notices below before distributing this candidate.
+
+Custom Apps uses `qbit-user-role-permissions` 0.34.0. The permission helper exposes the existing Permission model. A dependency test limits its model access to Permission and PermissionObjectType.
 
 QBit that aims to let qqq apps register **custom application screens** declaratively — pages built from widgets, forms, and table views — without writing dedicated front-end components.
 
@@ -27,20 +29,29 @@ src/main/java/com/kingsrook/qbits/customapps/
 
 ## How it relates to other qqq repos
 
-- **Declared dependencies:** `qqq-backend-core`, `qqq-backend-module-rdbms`, `qqq-frontend-material-dashboard`, `qqq-middleware-api`, `qqq-middleware-javalin` — all currently pinned to the `0.9999.0` sentinel version (development build).
+- **Declared dependencies:** `qqq-backend-core`, `qqq-middleware-api` (optional), `qqq-middleware-javalin`, `qbit-user-role-permissions`; test scope: `qqq-backend-module-rdbms`, `qqq-backend-module-postgres`. The parent selects the QQQ BOM.
 - **Inherits from:** `qbit-build-parent` (in the `qbit-bom` repo).
 - **Frontend pair:** Custom apps render via the standard qqq dashboard; no separate frontend component needed.
 
 ## Known gaps
 
-- No automated tests at the time this README was added.
-- Sentinel `0.9999.0` versions indicate this qbit is not currently consuming any released qqq build — meaning it can't be cleanly installed by a downstream app.
-- This README was added by an audit pass; original maintainer should verify intent and either pin to a real qqq version or mark the repo archived.
+- Integration tests (`CustomAppsPostgresTest`) use a PostgreSQL Testcontainer, so building needs Docker.
+- Pre-1.0: the metadata and permission model may still change between release candidates.
+- Requires QQQ 4.3.1 and User Role Permissions 0.34.0.
 
 ## License
 
-Apache License 2.0 — see [LICENSE](./LICENSE).
+The repository [LICENSE](./LICENSE) contains Apache 2.0. The Maven license declaration and Kingsrook source headers refer to the GNU Affero General Public License. Five files retain ColdTrack all-rights-reserved notices. See [NOTICE](./NOTICE). The owner needs to reconcile these terms before distribution.
 
 ## Contributing
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md), [CODE_STYLE.md](./CODE_STYLE.md), and [SECURITY.md](./SECURITY.md).
+
+## Build and install with QQQ 4.3.1
+
+Use Java 21. Make sure Maven can resolve QQQ 4.3.1, qbit-build-parent 3.0.0 and any required sibling QBits.
+Run `mvn -B install` from the repository root to test and install this version locally.
+Add `com.kingsrook.qbits:qbit-custom-apps:0.3.0` to a test application. The entry point is `com.kingsrook.qbits.customapps.CustomAppsQBitProducer`.
+
+The release target is the Product tier of KofTwentyTwo standards 1.2.1. Certification is pending.
+See [contribution guidelines](CONTRIBUTING.md) and [security reporting and support](SECURITY.md).

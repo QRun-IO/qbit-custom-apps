@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2021-2025 Kingsrook, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+/*
  * QQQ - Low-code Application Framework for Engineers.
  * Copyright (C) 2021-2025.  Kingsrook, LLC
  * 651 N Broad St Ste 205 # 6917 | Middletown DE 19709 | United States
@@ -52,7 +57,7 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.UniqueKey;
    childTables = {
       @ChildTable(
          childTableEntityClass = CustomApp.class,
-         joinFieldName = "custom_app_backend_config_id",
+         joinFieldName = "customAppBackendConfigId",
          childJoin = @ChildJoin(enabled = true),
          childRecordListWidget = @ChildRecordListWidget(label = "Apps", enabled = true, maxRows = 250))
    }
@@ -97,7 +102,7 @@ public class CustomAppBackendConfig extends QRecordEntity implements Serializabl
    @QField(maxLength = 100, valueTooLongBehavior = ValueTooLongBehavior.ERROR, isRequired = true)
    private String name;
 
-   @QField(isRequired = true, possibleValueSourceName = CustomAppBackendPossibleValueMetaDataProducer.NAME)
+   @QField(label = "Backend", isRequired = true, possibleValueSourceName = CustomAppBackendPossibleValueMetaDataProducer.NAME)
    private Integer customAppBackendId;
 
    @QField(isEditable = false)

@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2021-2025 Kingsrook, LLC
+ * SPDX-License-Identifier: AGPL-3.0-or-later
+ */
+
+/*
  * QQQ - Low-code Application Framework for Engineers.
  * Copyright (C) 2021-2025.  Kingsrook, LLC
  * 651 N Broad St Ste 205 # 6917 | Middletown DE 19709 | United States
@@ -24,11 +29,19 @@ package com.kingsrook.qbits.customapps.model;
 
 import java.io.Serializable;
 import java.time.Instant;
+import java.util.List;
+import com.kingsrook.qbits.customapps.customizers.CustomAppContainerTableCustomizer;
+import com.kingsrook.qbits.customapps.metadata.CustomAppContainerPlaceBeforeContainerPVSMetaDataProducer;
+import com.kingsrook.qbits.userrolepermissions.model.Permission;
+import com.kingsrook.qqq.backend.core.actions.customizers.TableCustomizers;
 import com.kingsrook.qqq.backend.core.exceptions.QException;
+import com.kingsrook.qqq.backend.core.model.data.QAssociation;
 import com.kingsrook.qqq.backend.core.model.data.QField;
 import com.kingsrook.qqq.backend.core.model.data.QRecord;
 import com.kingsrook.qqq.backend.core.model.data.QRecordEntity;
 import com.kingsrook.qqq.backend.core.model.metadata.QInstance;
+import com.kingsrook.qqq.backend.core.model.metadata.code.QCodeReference;
+import com.kingsrook.qqq.backend.core.model.metadata.fields.AdornmentType;
 import com.kingsrook.qqq.backend.core.model.metadata.fields.ValueTooLongBehavior;
 import com.kingsrook.qqq.backend.core.model.metadata.joins.QJoinMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.layout.QIcon;
@@ -37,8 +50,11 @@ import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.Child
 import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.ChildRecordListWidget;
 import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.ChildTable;
 import com.kingsrook.qqq.backend.core.model.metadata.producers.annotations.QMetaDataProducingEntity;
+import com.kingsrook.qqq.backend.core.model.metadata.tables.Association;
+import com.kingsrook.qqq.backend.core.model.metadata.tables.QFieldSection;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.QTableMetaData;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.SectionFactory;
+import com.kingsrook.qqq.backend.core.model.metadata.tables.Tier;
 import com.kingsrook.qqq.backend.core.model.metadata.tables.UniqueKey;
 
 
@@ -59,7 +75,8 @@ import com.kingsrook.qqq.backend.core.model.metadata.tables.UniqueKey;
 )
 public class CustomAppContainer extends QRecordEntity implements Serializable
 {
-   public static final String TABLE_NAME = "customAppContainer";
+   public static final String TABLE_NAME                           = "customAppContainer";
+   public static final String ASSOCIATION_NAME_CUSTOM_APP_SECTIONS = "customAppSections";
 
 
 
@@ -84,9 +101,20 @@ public class CustomAppContainer extends QRecordEntity implements Serializable
             .withRecordLabelFormat("%s")
             .withRecordLabelFields("name")
             .withSection(SectionFactory.defaultT1("id"))
-            .withSection(SectionFactory.defaultT2("name", "customAppIconId", "sequenceNo"))
+            .withSection(SectionFactory.defaultT2("name", "customAppIconId", "placeBeforeContainer", "sequenceNo", "permissionId"))
             .withSection(SectionFactory.customT2("apps", new QIcon("polyline")).withWidgetName(sectionsChildJoinName))
-            .withSection(SectionFactory.defaultT3("createDate", "modifyDate"));
+            .withSection(new QFieldSection("users", new QIcon().withName("person"), Tier.T2).withWidgetName("customAppContainerPermissions"))
+            .withSection(SectionFactory.defaultT3("createDate", "modifyDate"))
+
+            .withCustomizer(TableCustomizers.POST_META_DATA_ACTION, new QCodeReference(CustomAppContainerTableCustomizer.class))
+            .withCustomizer(TableCustomizers.POST_DELETE_RECORD, new QCodeReference(CustomAppContainerTableCustomizer.class))
+            .withCustomizer(TableCustomizers.POST_QUERY_RECORD, new QCodeReference(CustomAppContainerTableCustomizer.class))
+            .withCustomizer(TableCustomizers.PRE_INSERT_RECORD, new QCodeReference(CustomAppContainerTableCustomizer.class))
+            .withCustomizer(TableCustomizers.PRE_UPDATE_RECORD, new QCodeReference(CustomAppContainerTableCustomizer.class))
+
+            .withAssociation(new Association().withName(ASSOCIATION_NAME_CUSTOM_APP_SECTIONS).withJoinName(sectionsChildJoinName).withAssociatedTableName(CustomAppSection.TABLE_NAME));
+
+         table.getField("customAppIconId").withFieldAdornment(AdornmentType.CHIP);
 
          return (table);
       }
@@ -103,14 +131,23 @@ public class CustomAppContainer extends QRecordEntity implements Serializable
    @QField(label = "Icon", isRequired = true, possibleValueSourceName = CustomAppIcon.TABLE_NAME)
    private Integer customAppIconId;
 
-   @QField(isRequired = true)
+   @QField(possibleValueSourceName = CustomAppContainerPlaceBeforeContainerPVSMetaDataProducer.NAME)
+   private String placeBeforeContainer;
+
+   @QField()
    private Integer sequenceNo;
+
+   @QField(isEditable = false, possibleValueSourceName = Permission.TABLE_NAME)
+   private Integer permissionId;
 
    @QField(isEditable = false)
    private Instant createDate;
 
    @QField(isEditable = false)
    private Instant modifyDate;
+
+   @QAssociation(name = ASSOCIATION_NAME_CUSTOM_APP_SECTIONS)
+   private List<CustomAppSection> sections;
 
 
 
@@ -258,31 +295,31 @@ public class CustomAppContainer extends QRecordEntity implements Serializable
 
 
    /*******************************************************************************
-    ** Getter for sequenceNo
+    ** Getter for placeBeforeContainer
     *******************************************************************************/
-   public Integer getSequenceNo()
+   public String getPlaceBeforeContainer()
    {
-      return (this.sequenceNo);
+      return (this.placeBeforeContainer);
    }
 
 
 
    /*******************************************************************************
-    ** Setter for sequenceNo
+    ** Setter for placeBeforeContainer
     *******************************************************************************/
-   public void setSequenceNo(Integer sequenceNo)
+   public void setPlaceBeforeContainer(String placeBeforeContainer)
    {
-      this.sequenceNo = sequenceNo;
+      this.placeBeforeContainer = placeBeforeContainer;
    }
 
 
 
    /*******************************************************************************
-    ** Fluent setter for sequenceNo
+    ** Fluent setter for placeBeforeContainer
     *******************************************************************************/
-   public CustomAppContainer withSequenceNo(Integer sequenceNo)
+   public CustomAppContainer withPlaceBeforeContainer(String placeBeforeContainer)
    {
-      this.sequenceNo = sequenceNo;
+      this.placeBeforeContainer = placeBeforeContainer;
       return (this);
    }
 
@@ -314,6 +351,99 @@ public class CustomAppContainer extends QRecordEntity implements Serializable
    public CustomAppContainer withCustomAppIconId(Integer customAppIconId)
    {
       this.customAppIconId = customAppIconId;
+      return (this);
+   }
+
+
+
+   /*******************************************************************************
+    ** Getter for permissionId
+    *******************************************************************************/
+   public Integer getPermissionId()
+   {
+      return (this.permissionId);
+   }
+
+
+
+   /*******************************************************************************
+    ** Setter for permissionId
+    *******************************************************************************/
+   public void setPermissionId(Integer permissionId)
+   {
+      this.permissionId = permissionId;
+   }
+
+
+
+   /*******************************************************************************
+    ** Fluent setter for permissionId
+    *******************************************************************************/
+   public CustomAppContainer withPermissionId(Integer permissionId)
+   {
+      this.permissionId = permissionId;
+      return (this);
+   }
+
+
+
+   /*******************************************************************************
+    ** Getter for sequenceNo
+    *******************************************************************************/
+   public Integer getSequenceNo()
+   {
+      return (this.sequenceNo);
+   }
+
+
+
+   /*******************************************************************************
+    ** Setter for sequenceNo
+    *******************************************************************************/
+   public void setSequenceNo(Integer sequenceNo)
+   {
+      this.sequenceNo = sequenceNo;
+   }
+
+
+
+   /*******************************************************************************
+    ** Fluent setter for sequenceNo
+    *******************************************************************************/
+   public CustomAppContainer withSequenceNo(Integer sequenceNo)
+   {
+      this.sequenceNo = sequenceNo;
+      return (this);
+   }
+
+
+
+   /*******************************************************************************
+    ** Getter for sections
+    *******************************************************************************/
+   public List<CustomAppSection> getSections()
+   {
+      return (this.sections);
+   }
+
+
+
+   /*******************************************************************************
+    ** Setter for sections
+    *******************************************************************************/
+   public void setSections(List<CustomAppSection> sections)
+   {
+      this.sections = sections;
+   }
+
+
+
+   /*******************************************************************************
+    ** Fluent setter for sections
+    *******************************************************************************/
+   public CustomAppContainer withSections(List<CustomAppSection> sections)
+   {
+      this.sections = sections;
       return (this);
    }
 
