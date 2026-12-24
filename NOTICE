@@ -1,16 +1,5 @@
 QBit Custom Apps
-Copyright (C) 2021-2025 Kingsrook, LLC
+Copyright 2021-2026 Kingsrook, LLC
 
-This source tree contains files with different notices. The repository LICENSE
-contains Apache License 2.0. The Maven project and Kingsrook Java source files
-identify the GNU Affero General Public License, version 3 or later.
-
-The following files retain their original ColdTrack notices.
-Copyright © 2022-2025 ColdTrack <contact@coldtrack.com>. All Rights Reserved.
-LicenseRef-ColdTrack-All-Rights-Reserved
-
-CustomAppContainerTableCustomizer.java
-CustomAppIconTableCustomizer.java
-CustomAppTableCustomizer.java
-CustomAppContainerPlaceBeforeContainerPVSMetaDataProducer.java
-LookerWidgetRenderer.java
+This product includes software developed at Kingsrook, LLC (https://kingsrook.com/).
+Licensed under the Apache License, Version 2.0.

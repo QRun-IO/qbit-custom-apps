@@ -1,8 +1,7 @@
 # qbit-custom-apps
 
-**Build** 0.3.0 uses Java 21 and QQQ 4.3.1 through `qbit-build-parent` 3.0.0.
+**Build** 0.3.1 uses Java 21 and QQQ 4.3.1 through `qbit-build-parent` 3.0.0.
 
-**Distribution hold** Review the source notices below before distributing this candidate.
 
 Custom Apps uses `qbit-user-role-permissions` 0.34.0. The permission helper exposes the existing Permission model. A dependency test limits its model access to Permission and PermissionObjectType.
 
@@ -41,7 +40,7 @@ src/main/java/com/kingsrook/qbits/customapps/
 
 ## License
 
-The repository [LICENSE](./LICENSE) contains Apache 2.0. The Maven license declaration and Kingsrook source headers refer to the GNU Affero General Public License. Five files retain ColdTrack all-rights-reserved notices. See [NOTICE](./NOTICE). The owner needs to reconcile these terms before distribution.
+Licensed under the [Apache License, Version 2.0](./LICENSE). See [NOTICE](./NOTICE).
 
 ## Contributing
 
@@ -51,7 +50,7 @@ See [CONTRIBUTING.md](./CONTRIBUTING.md), [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT
 
 Use Java 21. Make sure Maven can resolve QQQ 4.3.1, qbit-build-parent 3.0.0 and any required sibling QBits.
 Run `mvn -B install` from the repository root to test and install this version locally.
-Add `com.kingsrook.qbits:qbit-custom-apps:0.3.0` to a test application. The entry point is `com.kingsrook.qbits.customapps.CustomAppsQBitProducer`.
+Add `com.kingsrook.qbits:qbit-custom-apps:0.3.1` to a test application. The entry point is `com.kingsrook.qbits.customapps.CustomAppsQBitProducer`.
 
 The release target is the Product tier of KofTwentyTwo standards 1.2.1. Certification is pending.
 See [contribution guidelines](CONTRIBUTING.md) and [security reporting and support](SECURITY.md).

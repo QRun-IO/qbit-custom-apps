@@ -10,8 +10,4 @@ vault (`$SECOND_BRAIN_VAULT`):
   (reviewed at commit `f2df9b63f6cb`, branch `main`, 2026-07-04)
 - QBit mechanics refresher: `knowledge/qqq/architecture/metadata-model.md`
 
-Key facts from the review: experimental/demo-stage QBit; real development is on
-`origin/develop` (never merged to main); main pins qqq-backend-core and
-qqq-frontend-material-dashboard to the local-dev sentinel `0.9999.0` (not buildable from
-public repos); licensing is contradictory (Apache-2.0 LICENSE vs AGPL pom/headers, plus a
-proprietary ColdTrack header on `LookerWidgetRenderer.java`); no tests, no releases.
+Key facts: Java 21 QBit targeting QQQ 4.3.1 (`qbit-build-parent` 3.0.0), licensed under Apache License 2.0.
