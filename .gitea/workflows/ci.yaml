@@ -22,7 +22,7 @@ jobs:
         ${{ github.repository == 'QRun-IO/qbit-custom-apps' && (
         (github.event_name == 'push' &&
         (github.ref == 'refs/heads/feature/qqq-4.3.1-publish' ||
-        github.ref == 'refs/heads/main' || github.ref == 'refs/tags/v0.3.0')) ||
+        github.ref == 'refs/heads/main' || github.ref == 'refs/tags/v0.3.1')) ||
         (github.event_name == 'schedule' && github.ref == 'refs/heads/main') ||
         (github.event_name == 'pull_request' && github.actor == 'james.maes' &&
         github.event.pull_request.head.repo.full_name == github.repository &&
@@ -86,7 +86,7 @@ jobs:
       publish: false
 
   release:
-    if: github.event_name == 'push' && github.repository == 'QRun-IO/qbit-custom-apps' && github.ref == 'refs/tags/v0.3.0'
+    if: github.event_name == 'push' && github.repository == 'QRun-IO/qbit-custom-apps' && github.ref == 'refs/tags/v0.3.1'
     needs: [pr, security, security-codeql, maven]
     uses: self:KofTwentyTwo/ci-workflows/.gitea/workflows/release-maven.yaml@b36bdc5dd50ab29c1741d0c45636a8dc5bb170d0
     permissions:
@@ -106,7 +106,7 @@ jobs:
         . qbit-custom-apps
 
   publish:
-    if: github.event_name == 'push' && github.repository == 'QRun-IO/qbit-custom-apps' && github.ref == 'refs/tags/v0.3.0' && needs.release.result == 'success' && needs.release.outputs.manifest-sha256 != ''
+    if: github.event_name == 'push' && github.repository == 'QRun-IO/qbit-custom-apps' && github.ref == 'refs/tags/v0.3.1' && needs.release.result == 'success' && needs.release.outputs.manifest-sha256 != ''
     needs: release
     uses: self:KofTwentyTwo/ci-workflows/.gitea/workflows/release-attest.yaml@b36bdc5dd50ab29c1741d0c45636a8dc5bb170d0
     permissions:
@@ -118,7 +118,7 @@ jobs:
       publish: true
 
   install-published:
-    if: github.event_name == 'push' && github.repository == 'QRun-IO/qbit-custom-apps' && github.ref == 'refs/tags/v0.3.0' && needs.publish.result == 'success'
+    if: github.event_name == 'push' && github.repository == 'QRun-IO/qbit-custom-apps' && github.ref == 'refs/tags/v0.3.1' && needs.publish.result == 'success'
     needs: publish
     permissions:
       contents: read
@@ -163,7 +163,7 @@ jobs:
           XML
           mvn -B -ntp -s "$work/settings.xml" -Dmaven.repo.local="$work/m2" -DfailIfNoTests=true verify
           # A fallback from another repository cannot prove the QRun packages are installable.
-          for path in qqq/qqq-backend-core/4.3.1/qqq-backend-core-4.3.1.jar qbits/qbit-custom-apps/0.3.0/qbit-custom-apps-0.3.0.jar; do
+          for path in qqq/qqq-backend-core/4.3.1/qqq-backend-core-4.3.1.jar qbits/qbit-custom-apps/0.3.1/qbit-custom-apps-0.3.1.jar; do
             file="$work/m2/com/kingsrook/$path"
             test -s "$file"
             grep -Fqx "$(basename "$file")>qrun-packages=" "$(dirname "$file")/_remote.repositories"
